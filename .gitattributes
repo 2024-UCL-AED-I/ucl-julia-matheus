@@ -1,0 +1,31 @@
+# Normaliza finais de linha no repositório.
+# Elimina os avisos "LF will be replaced by CRLF" ao commitar no Windows.
+#
+# Regra geral: no repositório tudo é LF; no disco o Git converte conforme o SO.
+* text=auto eol=lf
+
+# ── Arquivos que o Visual Studio exige em CRLF ───────────────────
+*.sln     text eol=crlf
+*.csproj  text eol=crlf
+
+# ── Scripts que dependem do final de linha ───────────────────────
+*.ps1     text eol=crlf
+*.cmd     text eol=crlf
+*.bat     text eol=crlf
+*.sh      text eol=lf
+
+# ── Binários: nunca converter ────────────────────────────────────
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.gif  binary
+*.webp binary
+*.ico  binary
+*.pdf  binary
+*.dll  binary
+*.exe  binary
+*.pdb  binary
+*.db   binary
+
+# ── Arquivos gerados: ocultar no diff do GitHub ──────────────────
+package-lock.json linguist-generated=true

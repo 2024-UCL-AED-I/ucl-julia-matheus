@@ -1,0 +1,54 @@
+root = true
+
+# ── Padrão para todos os arquivos ────────────────────────────────
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 4
+
+# ── C# ───────────────────────────────────────────────────────────
+[*.cs]
+indent_size = 4
+
+# Convenções de nomenclatura (aplicadas ao código novo)
+dotnet_naming_rule.tipos_pascal_case.severity = suggestion
+dotnet_naming_rule.tipos_pascal_case.symbols  = tipos
+dotnet_naming_rule.tipos_pascal_case.style    = pascal_case
+
+dotnet_naming_symbols.tipos.applicable_kinds = class, struct, interface, enum, delegate
+dotnet_naming_symbols.tipos.applicable_accessibilities = *
+
+dotnet_naming_rule.membros_publicos_pascal_case.severity = suggestion
+dotnet_naming_rule.membros_publicos_pascal_case.symbols  = membros_publicos
+dotnet_naming_rule.membros_publicos_pascal_case.style    = pascal_case
+
+dotnet_naming_symbols.membros_publicos.applicable_kinds = property, method, event
+dotnet_naming_symbols.membros_publicos.applicable_accessibilities = public, protected, internal
+
+dotnet_naming_style.pascal_case.capitalization = pascal_case
+
+# Preferências de estilo
+csharp_new_line_before_open_brace = all
+csharp_prefer_braces = true:suggestion
+dotnet_sort_system_directives_first = true
+csharp_using_directive_placement = outside_namespace:suggestion
+
+# ── Web / frontend ───────────────────────────────────────────────
+[*.{ts,tsx,js,jsx,json,css,html,yml,yaml}]
+indent_size = 2
+
+[*.md]
+trim_trailing_whitespace = false   # dois espaços no fim = quebra de linha
+
+# ── Arquivos de projeto e config ─────────────────────────────────
+[*.{csproj,sln,props,targets}]
+indent_size = 2
+
+[*.sln]
+end_of_line = crlf                 # o Visual Studio reescreve como CRLF
+
+[Makefile]
+indent_style = tab

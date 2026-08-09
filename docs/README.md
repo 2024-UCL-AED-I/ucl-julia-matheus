@@ -16,6 +16,9 @@
 | [06 — Tecnologias e Dependências](06-tecnologias-e-dependencias.md) | Stack, bibliotecas e versões |
 | [07 — Dados (JSON)](07-banco-de-dados.md) | Estrutura dos dados de vilões e do relatório em disco |
 | [08 — Pontos de Melhoria](08-pontos-de-melhoria.md) | Bugs, limitações, código legado e oportunidades |
+| [09 — Setup e Deploy](09-setup-e-deploy.md) | Como rodar, configurar a Marvel API e publicar |
+
+> **Nota:** os documentos 01–08 descrevem o **aplicativo de console original** (preservado em `Spider-Man's Rogues Gallery/`). O documento 09 cobre a **versão web** que o sucedeu.
 
 ---
 

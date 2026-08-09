@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <!-- Fundo (full-bleed para ícone maskable) -->
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="38%" r="72%">
+      <stop offset="0%"   stop-color="#1c1c1c"/>
+      <stop offset="100%" stop-color="#080808"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#bg)"/>
+
+  <!-- Teia sutil ao fundo -->
+  <g stroke="#242424" stroke-width="3" fill="none" stroke-linecap="round">
+    <path d="M256 256 L256 40  M256 256 L409 103 M256 256 L472 256 M256 256 L409 409
+             M256 256 L256 472 M256 256 L103 409 M256 256 L40 256  M256 256 L103 103"/>
+    <path d="M256 128 Q343 145 384 190 Q371 277 328 322 Q256 351 184 322 Q141 277 128 190 Q169 145 256 128 Z"/>
+    <path d="M256 62  Q397 88 450 158 Q432 320 366 388 Q256 428 146 388 Q80 320 62 158 Q115 88 256 62 Z"/>
+  </g>
+
+  <!-- Aranha -->
+  <g fill="none" stroke="#E23636" stroke-width="13" stroke-linecap="round">
+    <!-- pernas esquerdas -->
+    <path d="M238 232 C 206 222, 178 198, 160 166 C 152 152, 140 144, 124 142"/>
+    <path d="M234 252 C 200 250, 168 240, 142 220 C 130 211, 116 208, 100 212"/>
+    <path d="M234 274 C 200 280, 170 286, 142 300 C 130 306, 118 312, 110 322"/>
+    <path d="M238 296 C 210 308, 186 326, 168 352 C 160 364, 152 374, 142 382"/>
+    <!-- pernas direitas (espelhadas) -->
+    <g transform="translate(512,0) scale(-1,1)">
+      <path d="M238 232 C 206 222, 178 198, 160 166 C 152 152, 140 144, 124 142"/>
+      <path d="M234 252 C 200 250, 168 240, 142 220 C 130 211, 116 208, 100 212"/>
+      <path d="M234 274 C 200 280, 170 286, 142 300 C 130 306, 118 312, 110 322"/>
+      <path d="M238 296 C 210 308, 186 326, 168 352 C 160 364, 152 374, 142 382"/>
+    </g>
+  </g>
+
+  <!-- Corpo da aranha -->
+  <g fill="#E23636">
+    <ellipse cx="256" cy="292" rx="35" ry="54"/>
+    <ellipse cx="256" cy="226" rx="25" ry="31"/>
+  </g>
+</svg>

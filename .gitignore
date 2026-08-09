@@ -3,6 +3,24 @@
 ##
 ## Get latest from https://github.com/github/gitignore/blob/main/VisualStudio.gitignore
 
+# ── Adições do projeto web (Matheus / Julia) ─────────────────────
+
+# SQLite — banco de dados local gerado em runtime
+*.db
+*.db-shm
+*.db-wal
+
+# Frontend — build de produção e dependências
+frontend/dist/
+frontend/node_modules/
+
+# Logs e artefatos temporários de teste
+*.err
+api*.log
+api*.err
+
+# ─────────────────────────────────────────────────────────────────
+
 # User-specific files
 *.rsuser
 *.suo

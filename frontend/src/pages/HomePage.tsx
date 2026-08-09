@@ -54,7 +54,9 @@ export default function HomePage() {
           <h1 className="text-xl font-bold text-white">Rogues Gallery</h1>
         </div>
         <p className="text-gray-500 text-sm">
-          {viloes.length} vilão{viloes.length !== 1 ? 'ões' : ''} encontrado{viloes.length !== 1 ? 's' : ''}
+          {viloes.length === 1
+            ? '1 vilão encontrado'
+            : `${viloes.length} vilões encontrados`}
         </p>
       </div>
 

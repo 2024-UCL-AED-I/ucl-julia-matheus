@@ -31,7 +31,9 @@ export default function FavoritesPage() {
           <h1 className="text-xl font-bold text-white">Favoritos</h1>
         </div>
         <p className="text-gray-500 text-sm">
-          {viloes.length} vilão{viloes.length !== 1 ? 'ões' : ''} favoritado{viloes.length !== 1 ? 's' : ''}
+          {viloes.length === 1
+            ? '1 vilão favoritado'
+            : `${viloes.length} vilões favoritados`}
         </p>
       </div>
 

@@ -1,0 +1,24 @@
+# Build artifacts
+**/bin/
+**/obj/
+**/node_modules/
+**/dist/
+
+# Banco local e uploads (não devem ir para a imagem)
+**/*.db
+**/*.db-shm
+**/*.db-wal
+backend/RoguesGallery.Api/wwwroot/images/viloes/*
+!backend/RoguesGallery.Api/wwwroot/images/viloes/.gitkeep
+
+# Git e IDE
+.git/
+.vs/
+.vscode/
+
+# App console legado — não faz parte da imagem da API
+Spider-Man's Rogues Gallery/
+
+# Logs
+*.log
+*.err

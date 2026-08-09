@@ -1,0 +1,27 @@
+# Blueprint do Render — https://render.com/docs/blueprint-spec
+# Sobe a API com disco persistente para o banco SQLite e as imagens.
+services:
+  - type: web
+    name: rogues-gallery-api
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: .          # contexto = raiz do repo (precisa do lista_vilao.json)
+    plan: free
+    healthCheckPath: /api/vilao
+    envVars:
+      - key: ASPNETCORE_ENVIRONMENT
+        value: Production
+      - key: ConnectionStrings__DefaultConnection
+        value: Data Source=/app/data/roguesgallery.db
+      # Origem do frontend na Vercel — ajuste após o primeiro deploy do front
+      - key: Cors__AllowedOrigins__0
+        sync: false
+      # Chaves da Marvel — defina no painel, nunca no repositório
+      - key: Marvel__PublicKey
+        sync: false
+      - key: Marvel__PrivateKey
+        sync: false
+    disk:
+      name: rogues-data
+      mountPath: /app/data    # persiste o SQLite entre deploys
+      sizeGB: 1

@@ -13,6 +13,16 @@
 # Frontend — build de produção e dependências
 frontend/dist/
 frontend/node_modules/
+frontend/.vercel/
+
+# Variáveis de ambiente — nunca commitar (o .env.example é o modelo)
+.env
+.env.local
+.env.*.local
+
+# Segredos do ASP.NET (chaves da Marvel ficam em User Secrets)
+appsettings.Development.json
+appsettings.Production.json
 
 # Logs e artefatos temporários de teste
 *.err

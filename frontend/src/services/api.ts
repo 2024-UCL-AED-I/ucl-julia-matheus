@@ -10,6 +10,19 @@ class ApiError extends Error {
   }
 }
 
+/**
+ * Resolve a URL de exibição de uma imagem.
+ *
+ * - Imagens da Marvel vêm absolutas (https://i.annihil.us/...) → usadas como estão.
+ * - Uploads locais vêm relativos (/images/viloes/...) → precisam do host da API,
+ *   já que em produção o frontend (Vercel) e a API (Render) estão em domínios diferentes.
+ */
+export function resolveImageUrl(url: string | null): string | null {
+  if (!url) return null;
+  if (/^https?:\/\//i.test(url)) return url;
+  return `${BASE}${url}`;
+}
+
 async function req<T>(path: string, init?: RequestInit): Promise<T> {
   const res = await fetch(`${BASE}${path}`, {
     headers: { 'Content-Type': 'application/json', ...(init?.headers ?? {}) },

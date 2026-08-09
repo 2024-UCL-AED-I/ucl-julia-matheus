@@ -25,15 +25,16 @@ public static class SeedData
             return;
         }
 
-        // Localiza o JSON: sobe dois níveis a partir do diretório do projeto
-        var jsonPath = Path.GetFullPath(
-            Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "..", "..", "lista_vilao.json"));
+        var config = services.GetRequiredService<IConfiguration>();
+        var jsonPath = LocalizarJson(config);
 
-        if (!File.Exists(jsonPath))
+        if (jsonPath is null)
         {
-            logger.LogWarning("lista_vilao.json não encontrado em '{Path}'. Banco criado vazio.", jsonPath);
+            logger.LogWarning("lista_vilao.json não encontrado. Banco criado vazio.");
             return;
         }
+
+        logger.LogInformation("Lendo seed de '{Path}'.", jsonPath);
 
         var json = await File.ReadAllTextAsync(jsonPath);
         var options = new JsonSerializerOptions { PropertyNameCaseInsensitive = true };
@@ -69,6 +70,31 @@ public static class SeedData
 
         await context.SaveChangesAsync();
         logger.LogInformation("Seed concluído: {Total} vilões importados.", fonte.Count);
+    }
+
+    /// <summary>
+    /// Procura o lista_vilao.json em vários locais, para funcionar tanto em
+    /// desenvolvimento (repositório) quanto em container (arquivo copiado ao lado do app).
+    /// Pode ser sobrescrito pela configuração "SeedFilePath" (ou env var SeedFilePath).
+    /// </summary>
+    private static string? LocalizarJson(IConfiguration config)
+    {
+        var candidatos = new List<string>();
+
+        // 1. Caminho explícito por configuração / variável de ambiente
+        var configurado = config["SeedFilePath"];
+        if (!string.IsNullOrWhiteSpace(configurado))
+            candidatos.Add(configurado);
+
+        // 2. Ao lado do executável (imagem Docker)
+        candidatos.Add(Path.Combine(AppContext.BaseDirectory, "lista_vilao.json"));
+
+        // 3. Subindo a árvore de diretórios até a raiz do repositório
+        var dir = new DirectoryInfo(AppContext.BaseDirectory);
+        for (var i = 0; i < 8 && dir is not null; i++, dir = dir.Parent)
+            candidatos.Add(Path.Combine(dir.FullName, "lista_vilao.json"));
+
+        return candidatos.FirstOrDefault(File.Exists);
     }
 
     // ──────────────────────────────────────────────

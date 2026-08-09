@@ -1,5 +1,6 @@
 import { useNavigate } from 'react-router-dom'
 import type { Vilao } from '../types/vilao'
+import { resolveImageUrl } from '../services/api'
 
 type Props = {
   vilao: Vilao
@@ -8,6 +9,7 @@ type Props = {
 
 export default function VilaoCard({ vilao, onToggleFavorito }: Props) {
   const nav = useNavigate()
+  const imagem = resolveImageUrl(vilao.imageUrl)
 
   return (
     <div
@@ -17,9 +19,9 @@ export default function VilaoCard({ vilao, onToggleFavorito }: Props) {
     >
       {/* Imagem 3:4 */}
       <div className="relative aspect-[3/4] bg-spider-gray">
-        {vilao.imageUrl ? (
+        {imagem ? (
           <img
-            src={vilao.imageUrl}
+            src={imagem}
             alt={vilao.nomeVilao}
             className="w-full h-full object-cover"
             loading="lazy"

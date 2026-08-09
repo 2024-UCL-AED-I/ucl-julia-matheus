@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
-import { api } from '../services/api'
+import { api, resolveImageUrl } from '../services/api'
 import type { Vilao } from '../types/vilao'
 
 type SectionProps = { titulo: string; valor: string | null }
@@ -86,8 +86,8 @@ export default function VilaoDetailPage() {
     <div className="pb-8">
       {/* Hero image ──────────────────────────────── */}
       <div className="relative w-full aspect-[4/3] bg-spider-gray">
-        {vilao.imageUrl
-          ? <img src={vilao.imageUrl} alt={vilao.nomeVilao} className="w-full h-full object-cover" />
+        {resolveImageUrl(vilao.imageUrl)
+          ? <img src={resolveImageUrl(vilao.imageUrl)!} alt={vilao.nomeVilao} className="w-full h-full object-cover" />
           : <div className="w-full h-full flex items-center justify-center text-8xl">🕷️</div>
         }
 

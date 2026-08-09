@@ -33,9 +33,19 @@ public class MarvelService(HttpClient http, IConfiguration config, ILogger<Marve
             var response = await http.GetFromJsonAsync<MarvelResponse>(url);
             var thumbnail = response?.Data?.Results?.FirstOrDefault()?.Thumbnail;
 
-            if (thumbnail is null) return null;
+            if (thumbnail?.Path is null) return null;
 
-            return $"{thumbnail.Path}.{thumbnail.Extension}";
+            // A Marvel devolve http://; forçamos https:// para não ser bloqueado
+            // como conteúdo misto quando o app roda sob HTTPS (Safari/iOS).
+            var caminho = thumbnail.Path.StartsWith("http://", StringComparison.OrdinalIgnoreCase)
+                ? string.Concat("https://", thumbnail.Path.AsSpan("http://".Length))
+                : thumbnail.Path;
+
+            // "image_not_available" é o placeholder da Marvel — tratamos como não encontrado
+            if (caminho.EndsWith("image_not_available", StringComparison.OrdinalIgnoreCase))
+                return null;
+
+            return $"{caminho}.{thumbnail.Extension}";
         }
         catch (Exception ex)
         {

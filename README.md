@@ -30,6 +30,20 @@ O aplicativo de console que deu origem ao projeto continua no repositório, inta
 
 ---
 
+## 🧬 Iniciativa experimental: Health Atlas
+
+Na branch `feature/health-disease-catalog` existe uma evolução experimental
+do conceito de catálogo do Rogues Gallery transportada para a área da saúde: um **atlas
+interativo de doenças** para estudantes de Biomedicina, Medicina, Enfermagem, Farmácia e áreas
+relacionadas — mesma ideia de ficha pesquisável, filtrável e favoritável, aplicada a doenças em
+vez de vilões, com conteúdo educacional e fontes reconhecidas (OMS, CDC, Ministério da Saúde).
+
+É um protótipo paralelo, em projetos próprios (`backend/HealthAtlas.Api`, `frontend-health/`) que
+não alteram o Rogues Gallery. Ainda não foi mesclado à `main` e pode, no futuro, migrar para um
+repositório independente. Documentação completa em **[docs/health/](docs/health/README.md)**.
+
+---
+
 ## Rodando
 
 **Backend** (`http://localhost:5099`):

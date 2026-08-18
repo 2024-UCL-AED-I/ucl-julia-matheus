@@ -27,6 +27,19 @@ o histórico de commits do Git.
    todos funcionando contra a API real.
 8. Documentação em `docs/health/` (este diretório) e atualização do `README.md` raiz.
 
+9. Validação final antes do push:
+   - `dotnet build` limpo (0 avisos, 0 erros) em `HealthAtlas.Api` **e** em `RoguesGallery.Api`
+     (confirmando que o app original permanece intacto).
+   - `npm run build` (tsc + vite build) limpo em `frontend-health`.
+   - `npx tsc --noEmit` limpo em `frontend/` (app original), sem regressões.
+   - Banco recriado do zero e testado: 8 doenças, 14 categorias, 42 sintomas únicos, busca
+     case-insensitive funcionando, Swagger acessível.
+   - Fluxo completo testado no navegador contra a API real: listagem, busca, filtro por
+     categoria, abertura de ficha, indicadores visuais, favoritar, criar coleção, adicionar
+     doença à coleção, criar doença via formulário, exclusão de teste via API.
+
 ## Estado ao final desta sessão
 
-Ver resumo entregue ao usuário na conclusão da tarefa (build, testes e checklist de validação).
+MVP funcional, compilando e validado nas duas pontas (backend/frontend), com documentação e
+README atualizados. Commits organizados por camada/funcionalidade, sem assinatura de ferramenta
+de IA. Branch pronta para revisão e push — sem merge em `main`.
